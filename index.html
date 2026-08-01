@@ -1,0 +1,171 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>A Letter for You</title>
+<link rel="icon" href="{% static 'letter/images/favicon.png' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'letter/css/style.css' %}">
+</head>
+<body>
+
+<!-- Ambient background layer: floating hearts + sparkles, present on every screen -->
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<!-- Music control -->
+<button class="music-toggle" id="musicToggle" aria-label="Toggle background music" aria-pressed="false">
+  <span class="music-icon">&#9834;</span>
+</button>
+<audio id="bgMusic" src="{% static 'letter/music/forever.mp3' %}" loop preload="none"></audio>
+
+<main class="stage">
+
+  <!-- Screen 1: Welcome -->
+  <section class="screen screen--welcome" id="screenWelcome" aria-hidden="false">
+    <div class="welcome-inner">
+      <p class="eyebrow reveal reveal--1">&#10024; A Letter for You &#10024;</p>
+      <p class="subtitle reveal reveal--2">From miles away&hellip;</p>
+      <p class="subtitle subtitle--soft reveal reveal--2">Straight from my heart.</p>
+
+      <button class="envelope-mini reveal reveal--3" id="openEnvelopeBtn" aria-label="Open the envelope">
+        <span class="envelope-mini__glyph">&#128140;</span>
+      </button>
+
+      <p class="tap-hint reveal reveal--4" id="tapHint">Tap the Envelope</p>
+    </div>
+  </section>
+
+  <!-- Screen 2: Envelope -->
+  <section class="screen screen--envelope" id="screenEnvelope" aria-hidden="true">
+    <div class="envelope-scene">
+      <div class="envelope" id="envelope">
+        <div class="envelope__back"></div>
+        <div class="envelope__letter-peek"></div>
+        <div class="envelope__flap"></div>
+        <button class="envelope__seal" id="sealBtn" aria-label="Break the wax seal to open your letter">
+          <span class="envelope__seal-heart">&#10084;</span>
+        </button>
+        <div class="envelope__front"></div>
+      </div>
+      <p class="envelope-hint" id="envelopeHint">Tap the seal to open</p>
+    </div>
+  </section>
+
+  <!-- Screen 3 + 4: Letter unfolds and pages -->
+  <section class="screen screen--letter" id="screenLetter" aria-hidden="true">
+    <div class="paper-wrap">
+      <div class="paper" id="paper">
+
+        <div class="page" data-page="1">
+          <p class="page-text">&#10084;&#65039; My Chinnuuuu,</p>
+          <p class="page-text">If you're reading this,</p>
+          <p class="page-text">you've just opened</p>
+          <p class="page-text">a little piece of my heart.</p>
+        </div>
+
+        <div class="page" data-page="2">
+          <p class="page-text">Chinnuu bangaram&hellip;</p>
+          <p class="page-text">This distance makes me</p>
+          <p class="page-text">miss you more than words can say.</p>
+          <p class="page-text">Whenever I feel lonely,</p>
+          <p class="page-text">I replay our sweetest memories.</p>
+          <p class="page-text">My mind is always</p>
+          <p class="page-text">filled with your thoughts.</p>
+        </div>
+
+        <div class="page" data-page="3">
+          <p class="page-text">I know you're carrying</p>
+          <p class="page-text">so much for our family.</p>
+          <p class="page-text">Even though I can't</p>
+          <p class="page-text">be beside you physically,</p>
+          <p class="page-text">I'll always stand by you.</p>
+          <p class="page-text">Take care of yourself,</p>
+          <p class="page-text">stay safe,</p>
+          <p class="page-text">and never forget that</p>
+          <p class="page-text">your girl is always waiting for you.</p>
+        </div>
+
+        <div class="page" data-page="4">
+          <p class="page-text">Even when we lived</p>
+          <p class="page-text">in the same city,</p>
+          <p class="page-text">those little moments</p>
+          <p class="page-text">with you meant everything to me.</p>
+          <p class="page-text">It's been four months</p>
+          <p class="page-text">since we last met,</p>
+          <p class="page-text">and I miss you more than ever.</p>
+          <p class="page-text">I'm so proud of every</p>
+          <p class="page-text">sacrifice you're making</p>
+          <p class="page-text">for our future.</p>
+        </div>
+
+        <div class="page" data-page="5">
+          <p class="page-text">Minnu loves you</p>
+          <p class="page-text">so much, Chinnuu. &#10084;&#65039;</p>
+          <p class="page-text">No matter how busy</p>
+          <p class="page-text">life gets,</p>
+          <p class="page-text">you always make time for me.</p>
+          <p class="page-text">The way you care,</p>
+          <p class="page-text">understand,</p>
+          <p class="page-text">and love me</p>
+          <p class="page-text">makes me feel truly blessed.</p>
+          <p class="page-text">Talking to you</p>
+          <p class="page-text">always fills my heart with peace.</p>
+        </div>
+
+        <div class="page" data-page="6">
+          <p class="page-text">We're going through</p>
+          <p class="page-text">a difficult phase now,</p>
+          <p class="page-text">but I truly believe</p>
+          <p class="page-text">God has beautiful plans for us.</p>
+          <p class="page-text">One day,</p>
+          <p class="page-text">we'll look back at these days</p>
+          <p class="page-text">with smiles,</p>
+          <p class="page-text">knowing every challenge</p>
+          <p class="page-text">made us stronger.</p>
+          <p class="page-text">Minnu is always</p>
+          <p class="page-text">with you, nannaa. &#129293;</p>
+          <p class="page-text">We'll get through</p>
+          <p class="page-text">everything together.</p>
+          <p class="page-text">I miss you endlessly&hellip;</p>
+          <p class="page-text">and I love you</p>
+          <p class="page-text">beyond infinity.</p>
+          <p class="page-text">Happy Friendship Day,</p>
+          <p class="page-text">my love. &#10084;&#65039;</p>
+          <p class="page-text page-text--sign">Forever yours,</p>
+          <p class="page-text page-text--sign">Minnu &#10084;&#65039;</p>
+        </div>
+
+      </div>
+
+      <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
+
+      <button class="next-btn" id="nextBtn">Next &#8594;</button>
+    </div>
+  </section>
+
+  <!-- Screen 5: Final -->
+  <section class="screen screen--final" id="screenFinal" aria-hidden="true">
+    <div class="final-inner">
+      <p class="final-line reveal-line reveal-line--1">Until the day</p>
+      <p class="final-line reveal-line reveal-line--2">I can hold your hand again&hellip;</p>
+      <p class="final-line reveal-line reveal-line--3">let these words</p>
+      <p class="final-line reveal-line reveal-line--4">hold your heart. &#10084;&#65039;</p>
+
+      <div class="final-signature reveal-line reveal-line--5">
+        <p class="signature-line">Always &amp; Forever</p>
+        <p class="signature-name">Minnu &#10084;&#65039;</p>
+      </div>
+
+      <button class="replay-btn reveal-line reveal-line--6" id="replayBtn">Read Again</button>
+    </div>
+  </section>
+
+</main>
+
+<script src="{% static 'letter/js/script.js' %}"></script>
+</body>
+</html>
